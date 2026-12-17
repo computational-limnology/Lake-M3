@@ -1,0 +1,17 @@
+var,Mendota
+start_time,03/29/16 00:00
+end_time,12/29/24 23:00
+nx,50
+dt,3600
+dx,0.5
+pgdl_mode,on
+training_data_path,./output/Mendota
+diffusion_method,richardson_seiche
+sbl_from_mld,1
+scheme,implicit
+u_ini_file,observedTemp.txt
+wq_ini_file,ME_obs_depths.csv
+tp_ini_file,Mendota_observations_tp_2.csv
+oc_load_file,oc_load_file.csv
+hypso_ini_file,bathymetry.csv
+meteo_ini_file,ME_nldas-16-24.csv

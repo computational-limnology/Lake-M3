@@ -24,13 +24,13 @@ Lake-M<sup>3</sup> is based on [LakeModelR](https://github.com/robertladwig/Lake
 ## Modeling philosophy
 Lake-M<sup>3</sup> is based on the philosophy to develop a modularized, easy-to-modify (that's why it's completely in Python), vertical 1D aquatic ecosystem with focus on freshwater metabolism. The model simulates water temperature, dissolved oxygen and organic carbon (dissolved and particulate as well as labile and refractory) dynamics using the general equations in the forms of:
 
-$ A\frac{\partial T}{\partial t} = \frac{\partial}{\partial z}(AK_z \frac{\partial T}{\partial z}) - \frac{A}{\rho_w c_p}\frac{\partial H(z)}{\partial z} + \frac{\partial A}{\partial z}\frac{H_{geo}}{\rho_w c_p}$
+$A\frac{\partial T}{\partial t} = \frac{\partial}{\partial z}(AK_z \frac{\partial T}{\partial z}) - \frac{A}{\rho_w c_p}\frac{\partial H(z)}{\partial z} + \frac{\partial A}{\partial z}\frac{H_{geo}}{\rho_w c_p}$
 
-$ A\frac{\partial C}{\partial t} + A w\frac{\partial C}{\partial z}- \frac{\partial}{\partial z}(AK_z \frac{\partial C}{\partial z})=  P(C) - D(C)$
+$A\frac{\partial C}{\partial t} + A w\frac{\partial C}{\partial z}- \frac{\partial}{\partial z}(AK_z \frac{\partial C}{\partial z})=  P(C) - D(C)$
 
-$ A \frac{\partial u}{\partial t} = \frac{\partial}{\partial z}(A \nu \frac{\partial u}{\partial z}) + A f_v - A \ C_{Db} \ |U| \ \gamma_z \ u $
+$A \frac{\partial u}{\partial t} = \frac{\partial}{\partial z}(A \nu \frac{\partial u}{\partial z}) + A f_v - A \ C_{Db} \ |U| \ \gamma_z \ u $
 
-$ A \frac{\partial v}{\partial t} = \frac{\partial}{\partial z}(A \nu \frac{\partial v}{\partial z}) - A f_u - A \ C_{Db} \ |U| \  \gamma_z \ v $
+$A \frac{\partial v}{\partial t} = \frac{\partial}{\partial z}(A \nu \frac{\partial v}{\partial z}) - A f_u - A \ C_{Db} \ |U| \  \gamma_z \ v $
 
 where $T$ is water temperature, $C$ represents a water quality state variable, and $u$ and $v$ are the mean horizontal velocity components. Water temperature and heat transport are simulated using an eddy-diffusion approach in which the turbulent eddy diffusivity coefficients are parameterized based on the gradient Richardson number. To ensure stability, we apply the implicit Crank-Nicolson scheme for the diffusive transport. Production and consumption terms of the water quality dynamics (dissolved oxygen, phytoplankton biomass, nutrients and organic carbon) are simulated using a modified Patankar Runge-Kutta scheme to ensure mass conservation and to prevent unrealistic negative values. Convective wind mixing is parameterized based on an integral energy approach. Further, the model projects growth and decay of ice and snow, as well as coupled feedback loops between organic matter and water clarity.
 

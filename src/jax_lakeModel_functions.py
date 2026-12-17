@@ -901,7 +901,14 @@ def ice_module(
     Hsi_B2 = jnp.where(Hs_gt0, Hsi_ifpos, Hsi_ifzero2)
 
     Tice_B2 = Tair / (1 + p_B2)
-    Hi_B2 = jnp.sqrt(jnp.maximum((Hi + dHsi_B2) ** 2 + 2 * K_ice / (rho_ice * L_ice) * (0 - Tice_B2) * dt, 0.0))
+    # double-where sqrt: with no ice (Hi = 0) and Tair > 0 the argument is
+    # clipped to 0, where sqrt' is infinite; in reverse mode the zero
+    # cotangent of this unselected branch times inf gave NaN gradients for
+    # every parameter that reaches Tair (e.g. at_factor). Forward values are
+    # identical. (2026-12-17)
+    arg_B2 = (Hi + dHsi_B2) ** 2 + 2 * K_ice / (rho_ice * L_ice) * (0 - Tice_B2) * dt
+    pos_B2 = arg_B2 > 0
+    Hi_B2 = jnp.where(pos_B2, jnp.sqrt(jnp.where(pos_B2, arg_B2, 1.0)), 0.0)
     dHsnew_B2 = PP * (1 / (1000 * 86400)) * dt
     dHs_B2 = dHsnew_B2 - dHsi_B2 * (rho_ice / rho_fw)
 
